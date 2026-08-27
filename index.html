@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <title>NEON // 分组引擎</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <section id="setup-page" class="page active-page">
+      <div class="hero-copy"><p class="eyebrow">RANDOMIZE • ORGANIZE • OWN THE MOMENT</p><h1>让每一次分组 <em>都像一场秀。</em></h1><p class="hero-sub">导入名单，设定组数。剩下的，交给你的现场节奏。</p></div>
+      <div class="setup-grid">
+        <article class="panel setup-form">
+          <div class="panel-heading"><div><span class="kicker">CONFIG / 01</span><h2>创建分组任务</h2></div><span class="panel-number">01</span></div>
+          <label class="field-label" for="group-count">目标组数 <span>GROUP COUNT</span></label>
+          <div class="count-control"><button type="button" id="count-minus" aria-label="减少组数">−</button><input id="group-count" type="number" min="2" max="24" value="4" /><button type="button" id="count-plus" aria-label="增加组数">＋</button></div>
+          <details class="tts-settings">
+            <summary>云 TTS 设置 <span>可选 / 点击展开</span></summary>
+            <div class="tts-settings-body">
+              <label class="field-label" for="tts-base-url">云 TTS Base URL <span>OPENAI COMPATIBLE</span></label>
+              <input id="tts-base-url" class="text-input" type="url" value="https://ai.furry.vg" placeholder="https://your-tts-host.com" />
+              <label class="field-label" for="tts-api-key">API Key <span>STORED LOCALLY</span></label>
+              <input id="tts-api-key" class="text-input" type="password" placeholder="sk-..." autocomplete="off" />
+              <label class="field-label" for="tts-model">TTS 模型 <span>MODEL</span></label>
+              <input id="tts-model" class="text-input" type="text" value="azure-tts" placeholder="azure-tts" />
+              <label class="field-label" for="tts-voice">TTS 音色 <span>VOICE</span></label>
+              <input id="tts-voice" class="text-input" type="text" value="zh-CN-XiaoxiaoNeural" placeholder="zh-CN-XiaoxiaoNeural" />
+            </div>
+          </details>
+          <label class="field-label" for="roster-input">参与者名单 <span>ROSTER / EXCEL READY</span></label>
+          <textarea id="roster-input" rows="10" placeholder="粘贴名单到这里…
+支持 Excel / 表格中的多行、多列内容"></textarea>
+          <div class="input-meta"><span id="participant-count">0 位参与者</span><span>CTRL + V / DROP</span></div>
+          <div id="preview" class="name-preview" aria-live="polite"><span class="preview-empty">等待名单输入…</span></div>
+          <div id="setup-error" class="error-message" role="alert"></div>
+          <button id="start-button" class="primary-button" type="button"><span>启动分组引擎</span><b>↗</b></button>
+        </article>
+        <aside class="panel how-panel"><span class="kicker">SYSTEM / GUIDE</span><h2>三步，搞定。</h2><div class="guide-item"><b>01</b><div><strong>导入名单</strong><p>从 Excel 直接复制，自动识别每一行。</p></div></div><div class="guide-item"><b>02</b><div><strong>设置组数</strong><p>2–24 组，人数和节奏由你掌控。</p></div></div><div class="guide-item"><b>03</b><div><strong>开始抽取</strong><p>拖拽调整，或让引擎为你完成分配。</p></div></div><div class="mini-orbit"><span></span><span></span><span></span><label>READY<br /><small>TO LAUNCH</small></label></div></aside>
+      </div>
+    </section>
+
+    <section id="board-page" class="page">
+      <div class="board-heading"><div><p class="eyebrow">LIVE BOARD • DRAG TO ARRANGE</p><h1>分组抽取 <em>进行中</em></h1></div><div class="board-actions"><button id="export-button" class="ghost-button">导出 CSV</button><button id="back-button" class="ghost-button">← 返回设置</button><button id="reset-button" class="ghost-button danger">重置分组</button></div></div>
+      <div class="metrics"><div><span>参与者</span><strong id="total-count">0</strong></div><div><span>已分组</span><strong id="assigned-count">0</strong></div><div><span>待分组</span><strong id="remaining-count">0</strong></div><div class="progress-wrap"><span>完成进度</span><div class="progress-track"><i id="progress-bar"></i></div></div></div>
+      <div id="tts-log" class="tts-log" role="status" aria-live="polite"><span class="tts-log-title">TTS STATUS</span><span id="tts-status">等待名单确认</span><span class="tts-progress"><i id="tts-progress-bar"></i></span><b id="tts-progress-text">0%</b></div>
+      <div class="board-layout"><div class="groups-viewport"><div id="groups-grid" class="groups-grid"></div></div><aside id="unassigned-panel" class="unassigned-panel"></aside></div>
+    </section>
+  </main>
+  <div id="assignment-overlay" class="assignment-overlay" aria-live="assertive" aria-hidden="true"><span class="overlay-label">ASSIGNMENT CONFIRMED</span><strong id="overlay-name"></strong><div class="overlay-divider"></div><span id="overlay-group"></span></div><div id="toast" class="toast" role="status"></div><div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
